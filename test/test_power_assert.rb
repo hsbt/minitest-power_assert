@@ -21,6 +21,13 @@ class TestPowerAssert < Minitest::Test
     end
   end
 
+  def test_power_assert_failed_location
+    line = __LINE__ + 1
+    assert { 1 == 2 }
+  rescue Minitest::Assertion => e
+    assert_equal "#{__FILE__}:#{line}", e.location
+  end
+
   def test_assert
     assert true
   end
@@ -39,6 +46,13 @@ class TestPowerAssert < Minitest::Test
     refute { "0".class == String }
   rescue Minitest::Assertion => e
     assert_match(/String/, e.message)
+  end
+
+  def test_power_refute_failed_location
+    line = __LINE__ + 1
+    refute { 1 == 1 }
+  rescue Minitest::Assertion => e
+    assert_equal "#{__FILE__}:#{line}", e.location
   end
 
   def test_refute

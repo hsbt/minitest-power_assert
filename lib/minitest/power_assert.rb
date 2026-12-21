@@ -8,9 +8,10 @@ module Minitest
     module Assertions
       def assert(test = nil, msg = nil, &block)
         if block_given?
-          ::PowerAssert.start(block, assertion_method: __callee__) do |pa|
-            super pa.yield, pa.extend(ContextExtension)
+          test, msg = ::PowerAssert.start(block, assertion_method: __callee__) do |pa|
+            [pa.yield, pa.extend(ContextExtension)]
           end
+          super(test, msg)
         else
           super
         end
@@ -18,9 +19,10 @@ module Minitest
 
       def refute(test = nil, msg = nil, &block)
         if block_given?
-          ::PowerAssert.start(block, assertion_method: __callee__) do |pa|
-            super pa.yield, pa.extend(ContextExtension)
+          test, msg = ::PowerAssert.start(block, assertion_method: __callee__) do |pa|
+            [pa.yield, pa.extend(ContextExtension)]
           end
+          super(test, msg)
         else
           super
         end
