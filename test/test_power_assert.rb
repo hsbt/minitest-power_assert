@@ -58,6 +58,7 @@ class TestPowerAssert < Minitest::Test
     rescue Minitest::Assertion => e
       assert_match(/String/, e.message)
       assert_match(/assert_not/, e.message)
+      assert_match(/^[\s|]+true$/, e.message)
     end
 
     def test_alias
@@ -83,6 +84,7 @@ class TestPowerAssert < Minitest::Test
     rescue Minitest::Assertion => e
       assert_match(/Integer/, e.message)
       assert_match(/assert2/, e.message)
+      assert_match(/^[\s|]+false$/, e.message)
     end
 
     def test_alias_method
